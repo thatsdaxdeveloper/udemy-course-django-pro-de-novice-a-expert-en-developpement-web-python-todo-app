@@ -1,6 +1,10 @@
-from django.shortcuts import render
+from django.views.generic import ListView
+
+from apps.todo.models import Todo
 
 
 # Create your views here.
-def index(request):
-    return render(request, 'todo/index.html')
+class TodoListView(ListView):
+    model = Todo
+    template_name = 'todo/todo_list.html'
+    context_object_name = "todos"

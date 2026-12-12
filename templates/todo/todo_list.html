@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Vos Tâches{% endblock %}
+
+{% block content %}
+<h1>Vos Tâches</h1>
+<ul class="list-group list-group-numbered">
+  {% for todo in todos %}
+  <li class="list-group-item d-flex justify-content-between align-items-start {% if todo.completed %}list-group-item-success{% endif %}">
+    <div class="ms-2 me-auto">
+      <div class="fw-bold {% if todo.completed %}text-decoration-line-through text-muted{% endif %}">{{ todo.title }}</div>
+      {{ todo.description }}
+    </div>
+    <label>
+      <input type="checkbox" {% if todo.completed %} checked {% endif %} class="check">
+    </label>
+  </li>
+  {% empty %}
+  <li class="list-group-item">Aucune tâche disponible.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,7 +1,9 @@
 from django.urls import path
 
-from apps.todo.views import index
+from apps.todo.views import TodoListView
+
+app_name = "todo"
 
 urlpatterns = [
-    path('', index, name='index'),
+    path('', TodoListView.as_view(), name='todo'),
 ]
