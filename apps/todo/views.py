@@ -1,4 +1,4 @@
-from django.views.generic import ListView, DetailView
+from django.views.generic import ListView, DetailView, DeleteView
 
 from apps.todo.models import Todo
 
@@ -13,4 +13,11 @@ class TodoListView(ListView):
 class TodoDetailView(DetailView):
     model = Todo
     template_name = 'todo/todo_detail.html'
+    context_object_name = "todo"
+
+
+class TodoDeleteView(DeleteView):
+    model = Todo
+    template_name = 'todo/todo_detail.html'
+    success_url = '/todo/'
     context_object_name = "todo"

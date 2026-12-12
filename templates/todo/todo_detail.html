@@ -5,4 +5,8 @@
 {% block content %}
 <h1>{{ todo.title }}</h1>
 <p>{{ todo.description }}</p>
+<form method="post" action="{% url 'todo:delete' todo.pk %}">
+  {% csrf_token %}
+  <button type="submit" class="btn-solid theme-danger">Supprimer</button>
+</form>
 {% endblock %}
