@@ -1,4 +1,6 @@
+from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
+from django.views.decorators.http import require_POST
 from django.views.generic import ListView, DetailView, DeleteView, CreateView, UpdateView
 
 from apps.todo.forms import TodoForm
@@ -12,7 +14,7 @@ class TodoListView(ListView):
     context_object_name = "todos"
 
     def get_queryset(self):
-        return Todo.objects.filter(completed=False)
+        return Todo.objects.order_by("-completed", "title")
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -50,3 +52,11 @@ class TodoUpdateView(UpdateView):
 
     def get_success_url(self):
         return reverse_lazy('todo:detail', kwargs={'pk': self.object.pk})
+
+
+@require_POST
+def toggle(request, pk):
+    todo = get_object_or_404(Todo, pk=pk)
+    todo.completed = not todo.completed
+    todo.save()
+    return redirect('todo:todo')

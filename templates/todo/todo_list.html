@@ -7,10 +7,10 @@
   <h1>Vos Tâches</h1>
   <p>Vous avez {{ total_todos }} tâches au total, dont {{ completed_todos }} terminées.</p>
 
-<div class="d-grid gap-2 d-md-flex justify-content-md-end">
+  <div class="d-grid gap-2 d-md-flex justify-content-md-end">
 
-  <a href="{% url 'todo:create' %}" class="btn btn-primary" type="button">Ajouter</a>
-</div>
+    <a href="{% url 'todo:create' %}" class="btn btn-primary" type="button">Ajouter</a>
+  </div>
 </div>
 
 <ul class="list-group list-group-numbered">
@@ -21,9 +21,11 @@
           href="{% url 'todo:detail' todo.pk %}">{{ todo.title }}</a></div>
       {{ todo.description }}
     </div>
-    <label>
-      <input type="checkbox" {% if todo.completed %} checked {% endif %} class="check">
-    </label>
+    <form method="post" action="{% url 'todo:toggle' todo.pk %}">
+      {% csrf_token %}
+      <input type="checkbox" {% if todo.completed %}checked{% endif %} class="form-check-input"
+          onchange="this.form.submit()">
+    </form>
   </li>
   {% empty %}
   <li class="list-group-item">Aucune tâche disponible.</li>
