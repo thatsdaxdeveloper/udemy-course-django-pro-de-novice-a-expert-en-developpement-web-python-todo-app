@@ -5,5 +5,6 @@
 {% block content %}
 <h1>{{ todo.title }}</h1>
 <p>{{ todo.description }}</p>
+<a href="{% url 'todo:update' todo.pk %}" class="btn-solid theme-danger">Modifier</a>
 <a href="{% url 'todo:delete' todo.pk %}" class="btn-solid theme-danger">Supprimer</a>
 {% endblock %}
